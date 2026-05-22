@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>📸 写真</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="photo"></div>
+
+<script>
+
+const albums =
+  JSON.parse(
+    localStorage.getItem("albums")
+  ) || [];
+
+const params =
+  new URLSearchParams(location.search);
+
+const id =
+  params.get("id");
+
+const photo =
+  albums.find(a => a.id === id);
+
+const area =
+  document.getElementById("photo");
+
+
+if(photo){
+
+  area.innerHTML = `
+
+    <div class="article">
+
+      <img
+        src="images/${photo.image}"
+        class="article-img"
+      >
+
+      <h1>${photo.title}</h1>
+
+      <small>${photo.date}</small>
+
+    </div>
+
+  `;
+
+}
+
+</script>
+
+<nav class="bottom-nav">
+
+  <a href="album.html">
+    📸 アルバム
+  </a>
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+</nav>
+
+</body>
+</html>

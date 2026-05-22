@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>🧾 ブログ</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 class="page-title">
+  🧾 ブログ
+</h1>
+
+
+<div class="blog-layout">
+
+
+  <!-- 記事 -->
+
+  <div class="main-posts">
+
+    <h2 class="section-title">
+      ✨ 最新記事 ✨
+    </h2>
+
+    <div id="posts"></div>
+
+  </div>
+
+
+  <!-- アーカイブ -->
+
+  <aside class="sidebar">
+
+    <h3>
+      📦 アーカイブ
+    </h3>
+
+    <div id="archive"></div>
+
+  </aside>
+
+</div>
+
+
+<script>
+
+const posts =
+  JSON.parse(
+    localStorage.getItem("posts")
+  ) || [];
+
+const postsArea =
+  document.getElementById("posts");
+
+const archiveArea =
+  document.getElementById("archive");
+
+
+// =========================
+// 記事表示
+// =========================
+
+posts.forEach(post => {
+
+  postsArea.innerHTML += `
+
+    <div class="post-link">
+
+      <small>${post.date}</small>
+
+      <a href="post.html?id=${post.id}">
+        ${post.title}
+      </a>
+
+    </div>
+
+  `;
+
+});
+
+
+// =========================
+// アーカイブ
+// =========================
+
+const grouped = {};
+
+posts.forEach(post => {
+
+  const d = new Date(post.date);
+
+  const key =
+    `${d.getFullYear()}年${d.getMonth()+1}月`;
+
+  if(!grouped[key]){
+
+    grouped[key] = [];
+
+  }
+
+  grouped[key].push(post);
+
+});
+
+
+// 表示
+Object.keys(grouped).forEach(month => {
+
+  const details =
+    document.createElement("details");
+
+  details.className =
+    "archive-group";
+
+  details.innerHTML = `
+
+    <summary>
+      📁 ${month}
+    </summary>
+
+    <div class="archive-list">
+
+      ${grouped[month]
+        .map(post => `
+          <div class="archive-item">
+
+            <a href="post.html?id=${post.id}">
+              ${post.title}
+            </a>
+
+          </div>
+        `)
+        .join("")
+      }
+
+    </div>
+
+  `;
+
+  archiveArea.appendChild(details);
+
+});
+
+</script>
+
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+  <a href="admin.html" class="admin-link">
+  ⚙ 管理
+</a>
+
+</nav>
+
+</body>
+</html>

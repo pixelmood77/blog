@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>記事</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="post"></div>
+
+<script>
+
+const posts =
+  JSON.parse(
+    localStorage.getItem("posts")
+  ) || [];
+
+const params =
+  new URLSearchParams(
+    window.location.search
+  );
+
+const id =
+  params.get("id");
+
+const area =
+  document.getElementById("post");
+
+
+// =========================
+// 記事探す
+// =========================
+
+const post =
+  posts.find(
+    p => String(p.id) === String(id)
+  );
+
+
+// =========================
+// 前後記事
+// =========================
+
+const currentIndex =
+  posts.findIndex(
+    p => String(p.id) === String(id)
+  );
+
+const prevPost =
+  posts[currentIndex + 1];
+
+const nextPost =
+  posts[currentIndex - 1];
+
+
+// =========================
+// 表示
+// =========================
+
+if(post){
+
+document.body.className =
+  "theme-" + (post.theme || "pink");
+
+  area.innerHTML = `
+
+
+
+    <div class="article ${post.theme || "pink"}">
+
+      <img
+        src="images/${post.image}"
+        class="article-img"
+      >
+
+      <div class="insta-icons">
+        ❤️ 🤍 💬 ✈️
+      </div>
+
+      <h1>
+        ${post.title}
+      </h1>
+
+      <small>
+        ${post.date}
+      </small>
+
+      <div class="article-content">
+
+        ${post.content}
+
+      </div>
+
+      <div class="post-nav">
+
+        ${
+          prevPost
+          ? `
+            <a href="post.html?id=${prevPost.id}">
+              ⬅ 前の記事
+            </a>
+          `
+          : ""
+        }
+
+        ${
+          nextPost
+          ? `
+            <a href="post.html?id=${nextPost.id}">
+              次の記事 ➡
+            </a>
+          `
+          : ""
+        }
+
+      </div>
+
+    </div>
+
+  `;
+
+}else{
+
+  area.innerHTML = `
+
+    <div class="article">
+
+      <h1>
+        記事が見つかりません 💦
+      </h1>
+
+      <p>
+        一度記事を投稿し直してください。
+      </p>
+
+    </div>
+
+  `;
+
+}
+
+</script>
+
+
+<a
+  href="admin.html"
+  class="admin-link"
+>
+  ⚙ 管理
+</a>
+
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+  <a href="posts.html">
+    🧾 ブログ
+  </a>
+
+</nav>
+
+</body>
+</html>

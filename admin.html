@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🛠 ブログ管理</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>🛠 管理画面</h1>
+
+<input id="title" placeholder="タイトル">
+
+<br><br>
+
+<textarea id="content" placeholder="本文"></textarea>
+
+<br><br>
+
+<input id="image" placeholder="画像名">
+
+<br><br>
+
+<input
+  id="category"
+  placeholder="カテゴリー"
+>
+
+<br><br>
+
+<input
+  type="date"
+  id="date"
+>
+
+<br><br>
+
+<input id="linkUrl" placeholder="リンクURL">
+
+<br><br>
+
+<input id="linkText" placeholder="リンク文字">
+
+<br><br>
+
+<select id="linkColor">
+
+  <option value="pink">
+    💖 ピンク
+  </option>
+
+  <option value="skyblue">
+    💙 水色
+  </option>
+
+  <option value="#b266ff">
+    💜 むらさき
+  </option>
+
+  <option value="#63e6be">
+    💚 ミント
+  </option>
+
+</select>
+
+<br><br>
+
+<select id="theme">
+
+  <option value="pink">
+    💖 ピンク
+  </option>
+
+  <option value="blue">
+    🩵 水色
+  </option>
+
+  <option value="dark">
+    🖤 ダーク
+  </option>
+
+  <option value="serious">
+    📖 真面目
+  </option>
+
+  <option value="neon">
+    ✨ ネオン
+  </option>
+
+</select>
+
+<br><br>
+
+<div class="admin-buttons">
+
+  <button onclick="addPost()">
+    投稿する
+  </button>
+
+  <button onclick="resetPosts()">
+    全記事削除
+  </button>
+
+  <button onclick="exportPosts()">
+    posts.js 用コピー
+  </button>
+
+</div>
+
+<hr>
+
+<h2>記事一覧</h2>
+
+<div id="list"></div>
+
+<pre id="export"></pre>
+
+<script>
+
+const password = prompt("パスワードを入力");
+
+if(password !== "0027"){
+
+  location.href = "index.html";
+
+}
+
+let posts =
+  JSON.parse(localStorage.getItem("posts"))
+  || [];
+
+let editingId = null;
+
+/* 保存 */
+
+function save(){
+
+  localStorage.setItem(
+    "posts",
+    JSON.stringify(posts)
+  );
+
+}
+
+
+/* 投稿 */
+
+function addPost(){
+
+  const title =
+    document.getElementById("title").value;
+
+  const content =
+    document.getElementById("content").value;
+
+  const image =
+    document.getElementById("image").value;
+
+  const category =
+    document.getElementById("category").value
+    || "ブログ";
+
+  const date =
+    document.getElementById("date").value;
+
+  const linkUrl =
+    document.getElementById("linkUrl").value;
+
+  const linkText =
+    document.getElementById("linkText").value;
+
+  const linkColor =
+    document.getElementById("linkColor").value;
+
+  const theme =
+    document.getElementById("theme").value;
+
+  if(!title.trim() || !content.trim()) return;
+
+  const post = {
+
+  id: editingId || "post" + Date.now(),
+
+    title,
+
+    content:
+      content +
+
+      (
+        linkUrl
+        ? `<br><br>
+
+           <a
+             href="${linkUrl}"
+             target="_blank"
+             style="
+               color:${linkColor};
+               font-weight:bold;
+               text-decoration:none;
+             "
+           >
+
+           ${linkText || linkUrl}
+
+           </a>`
+
+        : ""
+      ),
+
+    image,
+
+    category,
+
+    date:
+      date ||
+
+      new Date()
+      .toISOString()
+      .split("T")[0],
+
+    theme
+
+  };
+
+  if(editingId){
+
+  posts = posts.map(p =>
+    p.id === editingId
+      ? post
+      : p
+  );
+
+}else{
+
+  posts.unshift(post);
+
+}
+  save();
+
+  render();
+
+  document.getElementById("title").value = "";
+
+  document.getElementById("content").value = "";
+
+  document.getElementById("image").value = "";
+
+  document.getElementById("category").value = "";
+
+  document.getElementById("date").value = "";
+
+  document.getElementById("linkUrl").value = "";
+
+  document.getElementById("linkText").value = "";
+
+  document.getElementById("theme").value = "pink";
+
+}
+
+
+/* 削除 */
+
+function deletePost(id){
+
+  posts =
+    posts.filter(p => p.id !== id);
+
+  save();
+
+  render();
+
+}
+
+
+/* 編集 */
+
+function editPost(id){
+
+  const post =
+    posts.find(p => p.id === id);
+
+  if(!post) return;
+
+  document.getElementById("title").value =
+    post.title;
+
+  document.getElementById("content").value =
+    post.content;
+
+  document.getElementById("image").value =
+    post.image || "";
+
+  document.getElementById("category").value =
+    post.category || "";
+
+  document.getElementById("date").value =
+    post.date || "";
+
+  document.getElementById("theme").value =
+    post.theme || "pink";
+
+document.getElementById("category").value =
+  post.category || "";
+
+document.getElementById("date").value =
+  post.date || "";
+
+editingId = post.id;
+
+}
+
+
+/* 全削除 */
+
+function resetPosts(){
+
+  localStorage.clear();
+
+  posts = [];
+
+  render();
+
+}
+
+
+/* posts.jsコピー用 */
+
+function exportPosts(){
+
+  const data =
+
+`const posts = ${JSON.stringify(posts, null, 2)};`;
+
+  document.getElementById("export")
+    .textContent = data;
+
+}
+
+/* 表示 */
+
+function render(){
+
+  const list =
+    document.getElementById("list");
+
+  list.innerHTML = "";
+
+  posts.forEach(p => {
+
+    const div =
+      document.createElement("div");
+
+    div.className = "post";
+
+    div.innerHTML = `
+
+      <h3>${p.title}</h3>
+
+      <p>${p.content}</p>
+
+      <small>
+        📅 ${p.date}
+      </small>
+
+      <br>
+
+      <small>
+        📁 ${p.category || "ブログ"}
+      </small>
+
+      <br><br>
+
+      <button onclick="editPost('${p.id}')">
+        編集
+      </button>
+
+      <button onclick="deletePost('${p.id}')">
+        削除
+      </button>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+render();
+
+</script>
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+  <a href="posts.html">
+    🧾 ブログ
+  </a>
+
+</nav>
+
+</body>
+</html>

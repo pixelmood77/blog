@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>📸 アルバム管理</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 class="page-title">
+  📸 アルバム管理
+</h1>
+
+
+<input id="title" placeholder="タイトル">
+
+<br><br>
+
+<input id="image" placeholder="画像名">
+
+<br><br>
+
+<input id="category" placeholder="カテゴリー">
+
+<br><br>
+
+<div class="admin-buttons">
+
+  <button onclick="addPhoto()">
+    投稿する
+  </button>
+
+  <button onclick="resetAlbum()">
+    全削除
+  </button>
+
+</div>
+
+<hr>
+
+<div id="list"></div>
+
+
+<script>
+
+const password = prompt("パスワード");
+
+if(password !== "0027"){
+
+  location.href = "index.html";
+
+}
+
+let albums =
+  JSON.parse(
+    localStorage.getItem("albums")
+  ) || [];
+
+
+/* 保存 */
+
+function save(){
+
+  localStorage.setItem(
+    "albums",
+    JSON.stringify(albums)
+  );
+
+}
+
+
+/* 投稿 */
+
+function addPhoto(){
+
+  const title =
+    document.getElementById("title").value;
+
+  const image =
+    document.getElementById("image").value;
+
+  const category =
+    document.getElementById("category").value;
+
+  if(!title || !image) return;
+
+  albums.unshift({
+
+    id: "album" + Date.now(),
+
+    title,
+
+    image,
+
+    category,
+
+    date:
+      new Date()
+      .toISOString()
+      .split("T")[0]
+
+  });
+
+  save();
+
+  render();
+
+  document.getElementById("title").value = "";
+
+  document.getElementById("image").value = "";
+
+  document.getElementById("category").value = "";
+
+}
+
+
+/* 削除 */
+
+function deletePhoto(id){
+
+  albums =
+    albums.filter(a => a.id !== id);
+
+  save();
+
+  render();
+
+}
+
+
+/* 全削除 */
+
+function resetAlbum(){
+
+  localStorage.removeItem("albums");
+
+  albums = [];
+
+  render();
+
+}
+
+
+/* 表示 */
+
+function render(){
+
+  const list =
+    document.getElementById("list");
+
+  list.innerHTML = "";
+
+  albums.forEach(a => {
+
+    list.innerHTML += `
+
+      <div class="post">
+
+        <img
+          src="images/${a.image}"
+          style="
+            width:120px;
+            border-radius:20px;
+          "
+        >
+
+        <h3>${a.title}</h3>
+
+        <small>
+          ${a.category}
+        </small>
+
+        <br><br>
+
+        <button
+          onclick="deletePhoto('${a.id}')"
+        >
+          削除
+        </button>
+
+      </div>
+
+    `;
+
+  });
+
+}
+
+render();
+
+</script>
+
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+  <a href="album.html">
+    📸 アルバム
+  </a>
+
+</nav>
+
+</body>
+</html>

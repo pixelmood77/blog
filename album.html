@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>📸 アルバム管理</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>📸 アルバム管理</h1>
+
+<input
+  id="title"
+  placeholder="タイトル"
+>
+
+<br><br>
+
+<textarea
+  id="content"
+  placeholder="説明"
+></textarea>
+
+<br><br>
+
+<input
+  id="image"
+  placeholder="画像名"
+>
+
+<br><br>
+
+<input
+  id="category"
+  placeholder="カテゴリー"
+>
+
+<br><br>
+
+<input
+  type="date"
+  id="date"
+>
+
+<br><br>
+
+<div class="admin-buttons">
+
+  <button onclick="addAlbum()">
+    投稿する
+  </button>
+
+  <button onclick="resetAlbums()">
+    全削除
+  </button>
+
+  <button onclick="exportAlbums()">
+    albums.js 用コピー
+  </button>
+
+</div>
+
+<hr>
+
+<h2>アルバム一覧</h2>
+
+<div id="list"></div>
+
+<pre id="export"></pre>
+
+<script>
+
+const password =
+  prompt("パスワードを入力");
+
+if(password !== "0027"){
+
+  location.href = "index.html";
+
+}
+
+let albums =
+  JSON.parse(
+    localStorage.getItem("albums")
+  ) || [];
+
+
+/* 保存 */
+
+function save(){
+
+  localStorage.setItem(
+    "albums",
+    JSON.stringify(albums)
+  );
+
+}
+
+
+/* 投稿 */
+
+function addAlbum(){
+
+  const title =
+    document.getElementById("title").value;
+
+  const content =
+    document.getElementById("content").value;
+
+  const image =
+    document.getElementById("image").value;
+
+  const category =
+    document.getElementById("category").value
+    || "その他";
+
+  const date =
+    document.getElementById("date").value;
+
+  if(!title.trim()) return;
+
+  const album = {
+
+    id:
+      "album" + Date.now(),
+
+    title,
+
+    content,
+
+    image,
+
+    category,
+
+    date:
+      date ||
+
+      new Date()
+      .toISOString()
+      .split("T")[0]
+
+  };
+
+  albums.unshift(album);
+
+  save();
+
+  render();
+
+  document.getElementById("title").value = "";
+
+  document.getElementById("content").value = "";
+
+  document.getElementById("image").value = "";
+
+  document.getElementById("category").value = "";
+
+  document.getElementById("date").value = "";
+
+}
+
+
+/* 削除 */
+
+function deleteAlbum(id){
+
+  albums =
+    albums.filter(
+      a => a.id !== id
+    );
+
+  save();
+
+  render();
+
+}
+
+
+/* 編集 */
+
+function editAlbum(id){
+
+  const album =
+    albums.find(
+      a => a.id === id
+    );
+
+  if(!album) return;
+
+  document.getElementById("title").value =
+    album.title;
+
+  document.getElementById("content").value =
+    album.content;
+
+  document.getElementById("image").value =
+    album.image || "";
+
+  document.getElementById("category").value =
+    album.category || "";
+
+  document.getElementById("date").value =
+    album.date || "";
+
+}
+
+
+/* 全削除 */
+
+function resetAlbums(){
+
+  localStorage.removeItem("albums");
+
+  albums = [];
+
+  render();
+
+}
+
+
+/* コピー用 */
+
+function exportAlbums(){
+
+  document.getElementById("export")
+    .textContent =
+    JSON.stringify(albums, null, 2);
+
+}
+
+
+/* 表示 */
+
+function render(){
+
+  const list =
+    document.getElementById("list");
+
+  list.innerHTML = "";
+
+  albums.forEach(a => {
+
+    const div =
+      document.createElement("div");
+
+    div.className = "post";
+
+    div.innerHTML = `
+
+      <h3>${a.title}</h3>
+
+      <p>${a.content}</p>
+
+      <small>
+        ${a.date}
+      </small>
+
+      <br>
+
+      <small>
+        📁 ${a.category}
+      </small>
+
+      <br><br>
+
+      <img
+        src="images/${a.image}"
+        style="
+          width:200px;
+          border-radius:20px;
+        "
+      >
+
+      <br><br>
+
+      <button
+        onclick="editAlbum('${a.id}')"
+      >
+        編集
+      </button>
+
+      <button
+        onclick="deleteAlbum('${a.id}')"
+      >
+        削除
+      </button>
+
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+render();
+
+</script>
+
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+    🏠 ホーム
+  </a>
+
+  <a href="album.html">
+    📸 アルバム
+  </a>
+
+</nav>
+
+</body>
+</html>

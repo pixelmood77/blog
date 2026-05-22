@@ -1,0 +1,1100 @@
+body {
+
+  margin: 0;
+  padding-bottom: 100px;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #ffe3f1,
+    #ffd1e8
+  );
+  color: #333;
+
+}
+
+
+/* =========================
+   タイトル
+========================= */
+
+.page-title {
+
+  text-align: center;
+  margin-top: 30px;
+  color: #ff2aa9;
+  font-size: 40px;
+
+}
+
+
+.section-title {
+
+  text-align: center;
+  margin-top: 15px;
+  margin-bottom: 30px;
+  color: deeppink;
+  font-size: 30px;
+
+}
+
+
+/* =========================
+   ホーム
+========================= */
+
+.hero {
+
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(
+    135deg,
+    #ff3fbf,
+    #ff78d0
+  );
+  color: white;
+
+}
+
+
+.hero h1 {
+
+  font-size: 42px;
+
+}
+
+
+/* =========================
+   NEW記事 ネオン
+========================= */
+
+.new-post-banner {
+
+  text-align: center;
+  margin: 35px auto;
+
+  animation:
+    neonPop 1.2s infinite alternate;
+
+}
+
+
+.new-post-banner a {
+
+  display: inline-block;
+
+  padding: 18px 36px;
+
+  border-radius: 999px;
+
+  text-decoration: none;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      45deg,
+      #ff00b7,
+      #ff4fd8,
+      #ff8ef2
+    );
+
+  box-shadow:
+    0 0 10px #ff4fd8,
+    0 0 20px #ff4fd8,
+    0 0 40px #ff00b7,
+    0 0 60px #ff00b7;
+
+  transition: 0.3s;
+
+}
+
+
+.new-post-banner a:hover {
+
+  transform: scale(1.08);
+
+}
+
+
+/* =========================
+   ホームボタン
+========================= */
+
+.menu-box {
+
+  margin-top: 50px;
+
+}
+
+
+.big-btn {
+
+  display: block;
+  width: 240px;
+  margin: 20px auto;
+  padding: 18px;
+
+  background: hotpink;
+
+  color: white;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 8px 20px rgba(255,105,180,0.25);
+
+  transition: 0.3s;
+
+}
+
+
+.big-btn:hover {
+
+  background: deeppink;
+
+  transform: scale(1.05);
+
+}
+
+
+/* =========================
+   ブログレイアウト
+========================= */
+
+.blog-layout {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  gap: 65px;
+
+  max-width: 1500px;
+
+  margin: 0 auto;
+
+  padding: 40px 40px 80px;
+
+}
+
+
+/* =========================
+   記事一覧
+========================= */
+
+.main-posts {
+
+  width: 900px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+
+/* =========================
+   記事カード
+========================= */
+
+.post-link {
+
+  width: 100%;
+
+  max-width: 860px;
+
+  background:
+    rgba(255,255,255,0.62);
+
+  backdrop-filter:
+    blur(12px);
+
+  border-radius: 26px;
+
+  padding: 14px 24px;
+
+  margin-bottom: 18px;
+
+  box-shadow:
+    0 8px 25px rgba(255,105,180,0.10);
+
+  transition: 0.3s;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+}
+
+
+.post-link:hover {
+
+  transform:
+    translateY(-4px);
+
+  background:
+    rgba(255,255,255,0.78);
+
+}
+
+
+/* 日付 */
+
+.post-link small {
+
+  display: block;
+
+  color: #999;
+
+  font-size: 12px;
+
+  margin-bottom: 10px;
+
+}
+
+
+/* タイトル */
+
+.post-link a {
+
+  text-decoration: none;
+
+  color: hotpink;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  line-height: 1.5;
+
+  display: block;
+
+}
+
+
+/* =========================
+   アーカイブ
+========================= */
+
+.sidebar {
+
+  width: 180px;
+
+  opacity: 0.95;
+
+  position: sticky;
+
+  top: 120px;
+
+}
+
+
+/* アーカイブタイトル */
+
+.sidebar h3 {
+
+  color: hotpink;
+
+  font-size: 18px;
+
+  margin-bottom: 18px;
+
+}
+
+
+/* =========================
+   フォルダ式アーカイブ
+========================= */
+
+.archive-group {
+
+  margin-bottom: 14px;
+
+}
+
+
+/* フォルダ部分 */
+
+.archive-group summary {
+
+  cursor: pointer;
+
+  list-style: none;
+
+  color: hotpink;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  padding: 12px 15px;
+
+  border-radius: 16px;
+
+  background:
+    rgba(255,255,255,0.65);
+
+  backdrop-filter:
+    blur(8px);
+
+  box-shadow:
+    0 4px 12px rgba(255,105,180,0.12);
+
+  transition: 0.25s;
+
+}
+
+
+/* 三角消す */
+
+.archive-group summary::-webkit-details-marker {
+
+  display: none;
+
+}
+
+
+/* ホバー */
+
+.archive-group summary:hover {
+
+  transform: translateX(5px);
+
+  background:
+    rgba(255,255,255,0.88);
+
+}
+
+
+/* 開いた中身 */
+
+.archive-list {
+
+  padding-left: 14px;
+
+  margin-top: 10px;
+
+}
+
+
+/* 記事リンク */
+
+.archive-item {
+
+  margin: 7px 0;
+
+}
+
+
+.archive-item a {
+
+  text-decoration: none;
+
+  color: #666;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+}
+
+
+.archive-item a:hover {
+
+  color: hotpink;
+
+}
+
+
+/* =========================
+   記事ページ
+========================= */
+
+.article {
+
+  background:
+    rgba(255,255,255,0.9);
+
+  backdrop-filter:
+    blur(10px);
+
+  max-width: 620px;
+
+  margin: 20px auto;
+
+  border-radius: 30px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.08);
+
+}
+
+
+.article-img {
+
+  width: 100%;
+
+  aspect-ratio: 1 / 1;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+
+.insta-icons {
+
+  padding: 15px 20px 0;
+
+  font-size: 24px;
+
+}
+
+
+.article h1 {
+
+  padding: 20px 20px 10px;
+
+  margin: 0;
+
+  font-size: 28px;
+
+}
+
+
+.article small {
+
+  padding: 0 20px;
+
+  color: gray;
+
+}
+
+
+.article-content {
+
+  padding: 20px;
+
+  line-height: 2;
+
+  white-space: pre-wrap;
+
+}
+
+
+/* =========================
+   前後記事
+========================= */
+
+.post-nav {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  margin: 40px 20px;
+
+  gap: 10px;
+
+}
+
+
+.post-nav a {
+
+  background: hotpink;
+
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 20px;
+
+  text-decoration: none;
+
+  font-weight: bold;
+
+  transition: 0.3s;
+
+}
+
+
+.post-nav a:hover {
+
+  background: deeppink;
+
+}
+
+
+/* =========================
+   管理画面
+========================= */
+
+.post {
+
+  background: white;
+
+  margin: 20px auto;
+
+  max-width: 700px;
+
+  padding: 20px;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 8px 25px rgba(255,105,180,0.1);
+
+}
+
+
+/* 入力 */
+
+input,
+textarea,
+select {
+
+  width: 90%;
+
+  max-width: 700px;
+
+  display: block;
+
+  margin: 10px auto;
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  border: none;
+
+  font-size: 16px;
+
+  box-sizing: border-box;
+
+}
+
+
+textarea {
+
+  height: 220px;
+
+}
+
+
+/* 管理ボタン並び */
+
+.admin-buttons {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  margin: 20px 0;
+
+  flex-wrap: wrap;
+
+}
+
+
+/* =========================
+   ボタン
+========================= */
+
+button {
+
+  background: hotpink;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 20px;
+
+  border-radius: 20px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+
+button:hover {
+
+  background: deeppink;
+
+}
+
+
+/* =========================
+   管理ボタン
+========================= */
+
+.admin-link {
+
+  position: fixed;
+
+  top: 15px;
+
+  right: 15px;
+
+  background: hotpink;
+
+  color: white;
+
+  text-decoration: none;
+
+  padding: 8px 14px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  opacity: 0.75;
+
+  z-index: 9999;
+
+  transition: 0.3s;
+
+}
+
+
+.admin-link:hover {
+
+  opacity: 1;
+
+}
+
+
+/* =========================
+   下メニュー
+========================= */
+
+.bottom-nav {
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  background: hotpink;
+
+  display: flex;
+
+  justify-content: space-around;
+
+  padding: 15px 0;
+
+  box-shadow:
+    0 -5px 15px rgba(0,0,0,0.15);
+
+  z-index: 999;
+
+}
+
+
+.bottom-nav a {
+
+  color: white;
+
+  text-decoration: none;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+}
+
+
+/* =========================
+   ネオン
+========================= */
+
+@keyframes neonPop {
+
+  from {
+
+    transform: scale(1);
+
+  }
+
+  to {
+
+    transform: scale(1.05);
+
+  }
+
+}
+
+
+/* =========================
+   アルバム
+========================= */
+
+.album-row {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  justify-content: center;
+
+  margin-bottom: 50px;
+
+}
+
+
+.album-card {
+
+  width: 180px;
+
+  aspect-ratio: 1 / 1;
+
+  overflow: hidden;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 8px 25px rgba(255,105,180,0.15);
+
+  transition: 0.3s;
+
+}
+
+
+.album-card:hover {
+
+  transform: scale(1.05);
+
+}
+
+
+.album-card img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+
+/* =========================
+   背景キラキラ
+========================= */
+
+body::before {
+
+  content: "💖 ✨ 🎀 ✨ 💖";
+
+  position: fixed;
+
+  top: 120px;
+
+  left: 60px;
+
+  font-size: 34px;
+
+  opacity: 0.12;
+
+  pointer-events: none;
+
+}
+
+
+body::after {
+
+  content: "🩷 ✨ 🧸 ✨";
+
+  position: fixed;
+
+  right: 90px;
+
+  bottom: 180px;
+
+  font-size: 28px;
+
+  opacity: 0.12;
+
+  pointer-events: none;
+
+}
+
+
+/* =========================
+   スマホ
+========================= */
+
+@media (max-width: 900px){
+
+  .blog-layout {
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 20px;
+
+  }
+
+  .main-posts {
+
+    width: 100%;
+
+  }
+
+  .post-link {
+
+    max-width: 100%;
+
+    padding: 22px;
+
+  }
+
+  .post-link a {
+
+    font-size: 22px;
+
+  }
+
+  .sidebar {
+
+    width: 100%;
+
+    position: static;
+
+    text-align: center;
+
+  }
+
+  .article {
+
+    margin: 15px;
+
+  }
+
+}
+/* =========================
+   記事テーマ
+========================= */
+
+.article.pink{
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff0f7,
+      #ffd6ec
+    );
+
+}
+
+
+.article.blue{
+
+  background:
+    linear-gradient(
+      135deg,
+      #eef7ff,
+      #d6ebff
+    );
+
+}
+
+
+.article.dark{
+
+  background:
+    linear-gradient(
+      135deg,
+      #2a2a2a,
+      #111
+    );
+
+  color: white;
+
+}
+
+
+.article.serious{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f3f3f3
+    );
+
+}
+
+
+.article.neon{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffb7ef,
+      #ffc9f5,
+      #ffdfff
+    );
+
+  color: #ff1493;
+
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.9),
+    0 0 12px rgba(255,105,180,0.6);
+
+  box-shadow:
+    0 0 12px rgba(255,105,180,0.35),
+    0 0 25px rgba(255,182,255,0.45);
+
+  border:
+    2px solid rgba(255,255,255,0.7);
+
+}
+/* =========================
+   ページ背景テーマ
+========================= */
+
+body.theme-pink{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffe3f1,
+      #ffd1e8
+    );
+
+}
+
+
+body.theme-blue{
+
+  background:
+    linear-gradient(
+      135deg,
+      #dff4ff,
+      #cde7ff
+    );
+
+}
+
+
+body.theme-dark{
+
+  background:
+    linear-gradient(
+      135deg,
+      #222,
+      #111
+    );
+
+  color: white;
+
+}
+
+
+body.theme-serious{
+
+  background:
+    linear-gradient(
+      135deg,
+      #f5f5f5,
+      #e7e7e7
+    );
+
+}
+
+
+body.theme-neon{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffb6ea,
+      #ffd4f7,
+      #ffe6ff
+    );
+
+}
+/* =========================
+   アルバムタイトル
+========================= */
+
+.album-title{
+
+  text-align: center;
+
+  margin-top: 10px;
+
+  font-size: 14px;
+
+  color: hotpink;
+
+  font-weight: bold;
+
+}
+
+
+/* =========================
+   アルバム画像 hover
+========================= */
+
+.album-card{
+
+  position: relative;
+
+  background: rgba(255,255,255,0.5);
+
+  backdrop-filter: blur(8px);
+
+}
+
+
+.album-card img{
+
+  transition: 0.3s;
+
+}
+
+
+.album-card:hover img{
+
+  transform: scale(1.08);
+
+}

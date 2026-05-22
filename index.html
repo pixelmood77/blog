@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>💖 BARBIE BLOG 💖</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="hero">
+
+  <h1>💖✨ BARBIE BLOG ✨💖</h1>
+
+  <div
+    id="new-banner"
+    class="new-post-banner"
+  >
+
+    <a
+      id="new-post-link"
+      href="#"
+    >
+
+      ✨ 最新記事あります 💖
+
+    </a>
+
+  </div>
+
+  <p>
+    🎀 ピンクの世界へようこそ 🎀
+  </p>
+
+</header>
+
+
+<div class="menu-box">
+
+  <a
+    href="blog.html"
+    class="big-btn"
+  >
+
+    🧾 BLOG
+
+  </a>
+
+  <a
+    href="album.html"
+    class="big-btn"
+  >
+
+    📸 ALBUM
+
+  </a>
+
+</div>
+
+
+<script>
+
+const posts =
+  JSON.parse(
+    localStorage.getItem("posts")
+  ) || [];
+
+const banner =
+  document.getElementById(
+    "new-banner"
+  );
+
+const link =
+  document.getElementById(
+    "new-post-link"
+  );
+
+
+// 最新記事取得
+const latestPost = posts[0];
+
+
+// 記事ある場合
+if(latestPost){
+
+  const today =
+    new Date();
+
+  const postDate =
+    new Date(latestPost.date);
+
+  const diffDays =
+    (today - postDate)
+    / (1000 * 60 * 60 * 24);
+
+
+  // 3日以内だけ表示
+  if(diffDays <= 3){
+
+    link.href =
+      `post.html?id=${latestPost.id}`;
+
+  }else{
+
+    banner.style.display =
+      "none";
+
+  }
+
+}else{
+
+  banner.style.display =
+    "none";
+
+}
+
+</script>
+
+
+<nav class="bottom-nav">
+
+  <a href="index.html">
+
+    🏠 ホーム
+
+  </a>
+
+  <a href="blog.html">
+
+    🧾 ブログ
+
+  </a>
+
+  <a href="album.html">
+
+    📸 アルバム
+
+  </a>
+
+</nav>
+
+</body>
+</html>
